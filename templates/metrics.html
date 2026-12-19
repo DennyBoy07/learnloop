@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Metrics — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Metrics — {{ grp.name }}</h1>
+<ul><li>Members: {{ members }}</li><li>MRR (recorded, test mode): ${{ '%.2f'|format(mrr/100) }}</li>
+<li>Posts: {{ posts }}</li><li>Lessons completed: {{ lessons_done }}</li>
+<li>Reviews: {{ reviews }}{% if avg_rating %} · avg {{ '%.1f'|format(avg_rating) }}/5{% endif %}</li>
+<li>Traffic sources — invites: {{ traffic.invites }} · affiliates: {{ traffic.affiliates }} · discovery: {{ traffic.discovery }}</li></ul>
+{% endblock %}

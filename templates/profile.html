@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ user.username }}{% endblock %}
+{% block content %}<h1>{{ user.username }}</h1>
+<p>{{ user.bio or "No bio yet." }}{% if user.location %} · 📍 {{ user.location }}{% endif %} · 🌐 {{ user.language }}</p>
+{% if current_user and current_user.id != user.id %}
+<form method="post" action="/u/{{ user.username }}/follow"><button class="btn">{% if following %}Unfollow{% else %}Follow{% endif %}</button></form>{% endif %}
+<h2>Activity (last 30 days)</h2><div class="activity">{% for day, n in activity.items() %}
+<span class="day{% if n %} on{% endif %}" title="{{ day }}: {{ n }} posts"></span>{% endfor %}</div>
+<h2>Groups</h2><ul>{% for g in groups %}<li><a href="/g/{{ g.slug }}/">{{ g.name }}</a> ({{ g.role }})</li>{% else %}<li>No groups yet.</li>{% endfor %}</ul>
+<h2>Recent posts</h2><ul>{% for p in posts %}<li><a href="/g/{{ p.slug }}/post/{{ p.id }}">{{ p.title }}</a> — {{ p.gname }}</li>{% else %}<li>No posts yet.</li>{% endfor %}</ul>
+{% endblock %}

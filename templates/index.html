@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Discover groups{% endblock %}
+{% block content %}<h1>Learn, together.</h1>
+<p>Free communities with a discussion feed, Classroom courses, calendar &amp; live calls, points and levels — no monthly fee, no cut of your sales.</p>
+{% if not groups %}<p>No public groups yet. <a href="/create-group">Create the first one</a>.</p>{% endif %}
+<div class="cards">{% for g in groups %}<div class="card">
+<div class="cover">{{ g.cover_emoji }}</div><h2><a href="/g/{{ g.slug }}/">{{ g.name }}</a></h2>
+<p>{{ g.description }}</p>
+<p class="meta">{{ stats[g.id].members }} members · {{ stats[g.id].posts }} posts · {{ stats[g.id].courses }} courses · {% if g.pricing_model == 'free' %}Free{% else %}${{ '%.2f'|format(g.price_cents/100) }}{% endif %}</p>
+<p><a class="btn" href="/g/{{ g.slug }}/about">About &amp; join</a></p></div>{% endfor %}</div>
+{% endblock %}

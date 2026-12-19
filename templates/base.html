@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}LearnLoop{% endblock %} — LearnLoop</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><header><a class="logo" href="/">🔁 LearnLoop</a>
+<nav><a href="/discover">Discover</a>
+{% if current_user %}<a href="/notifications">🔔 Notifications{% if unread_count %} ({{ unread_count }}){% endif %}</a>
+<a href="/u/{{ current_user.username }}">{{ current_user.username }}</a>
+<a href="/create-group">+ New Group</a><a href="/logout">Logout</a>
+{% else %}<a href="/login">Login</a><a href="/register">Sign up</a>{% endif %}</nav></header>
+<main>{% with msgs = get_flashed_messages() %}{% if msgs %}<div class="flash">{% for m in msgs %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer><p>LearnLoop — free, open-source community + classroom platform (MIT). Not affiliated with Skool.</p></footer>
+</body></html>

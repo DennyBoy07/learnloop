@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Certificate — {{ course.title }}{% endblock %}
+{% block content %}<div class="cert"><h1>Certificate of Completion</h1>
+<p>This certifies that</p><h2>{{ user.username }}</h2><p>completed</p><h2>{{ course.title }}</h2>
+<p>in {{ grp.name }} · {{ cert.issued_at[:10] }}</p><p class="meta">Code: {{ cert.code }}</p></div>{% endblock %}

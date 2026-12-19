@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Members — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Members — {{ grp.name }}</h1>
+<form method="get"><input name="q" value="{{ search }}" placeholder="Search members..."><button>Search</button></form>
+<ul>{% for m in members %}<li><a href="/u/{{ m.username }}">{{ m.username }}</a> · Level {{ m.level }} · {{ m.points }} pts · {{ m.role }} · {{ m.tier }}{% if m.location %} · 📍 {{ m.location }}{% endif %}
+{% if role in ('owner','admin') %}<form method="post" action="/g/{{ grp.slug }}/members/{{ m.id }}/role" style="display:inline"><select name="role"><option value="member">member</option><option value="moderator">moderator</option><option value="admin">admin</option><option value="billing">billing</option></select><button>Set role</button></form>{% endif %}</li>
+{% else %}<li>No members found.</li>{% endfor %}</ul>{% endblock %}

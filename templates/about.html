@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}About {{ grp.name }}{% endblock %}
+{% block content %}<h1>{{ grp.cover_emoji }} {{ grp.name }}</h1><p>{{ grp.description }}</p>
+<p class="meta">{{ members }} members · {% if grp.pricing_model == 'free' %}Free to join{% else %}Paid — ${{ '%.2f'|format(grp.price_cents/100) }}{% endif %}{% if grp.custom_url %} · skool-style URL: /{{ grp.custom_url }}{% endif %}{% if grp.custom_domain %} · Custom domain: {{ grp.custom_domain }}{% endif %}</p>
+{% if not is_member %}<p><a class="btn" href="/g/{{ grp.slug }}/join">Join {{ grp.name }}</a></p>{% else %}<p><a class="btn" href="/g/{{ grp.slug }}/">Go to the group</a></p>{% endif %}
+<h2>Reviews</h2>{% for r in reviews %}<p>⭐ {{ r.rating }}/5 — {{ r.username }}: {{ r.body }}</p>{% else %}<p>No reviews yet.</p>{% endfor %}
+{% if is_member %}<form method="post" action="/g/{{ grp.slug }}/review"><label>Your rating <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<input name="body" placeholder="What do you think?"><button class="btn">Leave a review</button></form>{% endif %}
+{% endblock %}

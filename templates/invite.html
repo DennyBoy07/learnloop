@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Invite — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Invite people to {{ grp.name }}</h1>
+<p>Share this link: <code>/join/{{ invite.code }}</code></p><p>Uses so far: {{ invite.uses }}</p>
+<p><a href="/g/{{ grp.slug }}/">Back to group</a></p>{% endblock %}

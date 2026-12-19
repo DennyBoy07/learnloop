@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Classroom — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Classroom — {{ grp.name }}</h1>
+{% if role in ('owner','admin') %}<form method="post" action="/g/{{ grp.slug }}/course/new" class="compose">
+<input name="title" placeholder="New course title" required>
+<input name="description" placeholder="Description">
+<label>Drip (days after joining) <input name="drip_days" type="number" value="0"></label>
+<label>Required level <input name="required_level" type="number" value="1" min="1" max="9"></label>
+<label>Buy Now price (cents, 0 = free) <input name="price_cents" type="number" value="0"></label>
+<button class="btn">Create course</button></form>{% endif %}
+{% for c in courses %}<div class="card"><h2><a href="/g/{{ grp.slug }}/course/{{ c.course.id }}">{{ c.course.title }}</a></h2>
+<p>{{ c.course.description }}</p>
+{% if c.allowed %}<p class="meta">Progress: {{ c.done }}/{{ c.total }} lessons ({{ c.pct }}%)</p>
+{% else %}<p class="meta">🔒 {{ c.reason }}</p>{% endif %}</div>{% else %}<p>No courses yet.</p>{% endfor %}
+{% endblock %}

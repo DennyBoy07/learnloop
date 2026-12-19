@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Leaderboard — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Leaderboard — {{ grp.name }}</h1>
+<p>Points: 1 per like received on a post or comment. Levels 1–9 (Skool's ladder). Admins and owners don't appear, like on Skool.</p>
+<p>Period: <a href="?period=all">All-time</a> · <a href="?period=weekly">Weekly</a> · <a href="?period=daily">Daily</a> (showing {{ period }})</p>
+{% if my_level %}<p class="meta">You: Level {{ my_level.level }} ({{ my_level.level_name }}) · {{ my_level.points }} points</p>{% endif %}
+<ol>{% for r in rows %}<li><b>{{ r.username }}</b> — Level {{ r.level }} ({{ r.level_name }}) · {{ r.points }} points</li>{% else %}<li>No ranked members yet.</li>{% endfor %}</ol>
+{% endblock %}

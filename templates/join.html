@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Join {{ grp.name }}{% endblock %}
+{% block content %}<h1>Join {{ grp.name }}</h1>
+<p>{% if grp.pricing_model == 'free' %}This group is free to join.{% else %}Pricing: {{ grp.pricing_model }} — ${{ '%.2f'|format(grp.price_cents/100) }} (test mode, BYOK Stripe).{% endif %}</p>
+<form method="post">{% for q in questions %}<label>{{ q.question }} <input name="q{{ q.id }}" {% if q.field_type=='email' %}type="email"{% endif %}></label>{% endfor %}
+{% if grp.pricing_model in ('subscription','freemium','tiers','one-time') %}<label>Tier <select name="tier"><option value="free">Free</option><option value="paid">Paid</option></select></label>{% endif %}
+<button class="btn">Join</button></form>{% endblock %}

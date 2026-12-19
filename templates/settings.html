@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block title %}Settings — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Settings — {{ grp.name }}</h1>
+<form method="post">
+<h2>General</h2>
+<label>Name <input name="name" value="{{ grp.name }}"></label>
+<label>Description <textarea name="description">{{ grp.description }}</textarea></label>
+<label>Custom URL (like Skool Pro) <input name="custom_url" value="{{ grp.custom_url }}" placeholder="my-group"></label>
+<label>Custom domain (beyond Skool — your own domain) <input name="custom_domain" value="{{ grp.custom_domain }}" placeholder="community.example.com"></label>
+<label><input type="checkbox" name="growth_boost" {% if grp.growth_boost %}checked{% endif %}> Growth Boost (30% commission only when LearnLoop brings a member)</label>
+<label><input type="checkbox" name="map_enabled" {% if grp.map_enabled %}checked{% endif %}> Show member map tab</label>
+<label><input type="checkbox" name="chat_enabled" {% if grp.chat_enabled %}checked{% endif %}> Chat enabled</label>
+<label>Posting unlocks at level <input name="require_level_to_post" type="number" value="{{ grp.require_level_to_post }}" min="1" max="9"></label>
+<label>Chat unlocks at level <input name="require_level_to_chat" type="number" value="{{ grp.require_level_to_chat }}" min="1" max="9"></label>
+<h2>Level names</h2>
+{% for i in range(1,10) %}<label>Level {{ i }} <input name="level_name_{{ i }}" value="{{ level_names.get(i|string, level_defaults[i]) }}"></label>{% endfor %}
+<h2>Payments (BYOK Stripe — test mode by default, no real charges)</h2>
+<label>Stripe publishable key <input name="stripe_publishable_key" value="{{ grp.stripe_publishable_key }}" placeholder="pk_test_..."></label>
+<label>Mode <select name="stripe_mode"><option value="test" {% if grp.stripe_mode=='test' %}selected{% endif %}>test</option><option value="live" {% if grp.stripe_mode=='live' %}selected{% endif %}>live (your own keys)</option></select></label>
+<h2>Plugins</h2>
+<label><input type="checkbox" name="autodm" {% if settings.get('autodm') %}checked{% endif %}> AutoDM — welcome new members automatically</label>
+<input name="autodm_text" value="{{ settings.get('autodm_text','') }}" placeholder="Welcome message">
+<label>Zapier webhook URL <input name="zapier_webhook" value="{{ settings.get('zapier_webhook','') }}"></label>
+<label>Generic webhook URL <input name="webhook_url" value="{{ settings.get('webhook_url','') }}"></label>
+<label>Onboarding video URL <input name="onboarding_video" value="{{ settings.get('onboarding_video','') }}"></label>
+<label>Cancellation video URL <input name="cancellation_video" value="{{ settings.get('cancellation_video','') }}"></label>
+<label>Google Ads ID <input name="google_ads_id" value="{{ settings.get('google_ads_id','') }}"></label>
+<label><input type="checkbox" name="instant_approval" {% if settings.get('instant_approval') %}checked{% endif %}> Instant approval of join requests</label>
+<label>SMTP host (BYOK, for real email sending) <input name="smtp_host" value="{{ settings.get('smtp_host','') }}" placeholder="smtp.example.com"></label>
+<h2>Membership questions (up to 3)</h2>
+{% for i in range(1,4) %}<label>Question {{ i }} <input name="question_{{ i }}" value="{{ questions[i-1].question if questions|length >= i else '' }}"></label>{% endfor %}
+<button class="btn">Save settings</button></form>
+<h2>Categories (max {{ 10 }})</h2><ul>{% for c in categories %}<li>{{ c.name }}{% if c.admin_only %} (admins only){% endif %}</li>{% endfor %}</ul>
+<form method="post" action="/g/{{ grp.slug }}/settings/category"><input name="name" placeholder="New category" required><label><input type="checkbox" name="admin_only"> Admins only</label><button>Add category</button></form>
+<h2>AutoMod review queue</h2><ul>{% for item in queue %}<li>Post {{ item.post_id }} — {{ item.reason }}
+<form method="post" action="/g/{{ grp.slug }}/settings/automod/{{ item.id }}"><button name="action" value="approve">Approve</button><button name="action" value="remove">Remove post</button></form></li>{% else %}<li>Queue empty.</li>{% endfor %}</ul>
+<h2>Email log (broadcasts, digests, reminders)</h2><ul>{% for e in email_log %}<li>{{ e.created_at[:16] }} — {{ e.kind }}: {{ e.subject }} ({{ e.recipient_count }} recipients)</li>{% else %}<li>No emails logged yet.</li>{% endfor %}</ul>
+<h2>Transfer ownership</h2>
+<form method="post"><input type="hidden" name="action" value="transfer"><input name="new_owner" placeholder="New owner's username" required><button class="btn">Transfer group</button></form>
+<p><a class="btn" href="/g/{{ grp.slug }}/broadcast">Send an email broadcast</a> · <a class="btn" href="/g/{{ grp.slug }}/invite">Invite link</a></p>
+{% endblock %}

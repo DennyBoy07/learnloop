@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}{{ grp.name }}{% endblock %}
+{% block content %}<h1>{{ grp.cover_emoji }} {{ grp.name }}</h1>
+<nav class="tabs"><a href="/g/{{ grp.slug }}/">Community</a><a href="/g/{{ grp.slug }}/classroom">Classroom</a>
+<a href="/g/{{ grp.slug }}/calendar">Calendar</a><a href="/g/{{ grp.slug }}/leaderboard">Leaderboard</a>
+<a href="/g/{{ grp.slug }}/members">Members</a><a href="/g/{{ grp.slug }}/chat">Chat</a>
+<a href="/g/{{ grp.slug }}/about">About</a>
+{% if role in ('owner','admin') %}<a href="/g/{{ grp.slug }}/settings">Settings</a><a href="/g/{{ grp.slug }}/metrics">Metrics</a>{% endif %}</nav>
+{% if level %}<p class="meta">You are Level {{ level.level }} ({{ level.level_name }}) · {{ level.points }} points{% if level.next_points %} · {{ level.next_points - level.points }} to Level {{ level.level + 1 }}{% endif %}</p>{% endif %}
+{% if is_member %}<form method="post" action="/g/{{ grp.slug }}/post" class="compose">
+<h3>New post</h3><input name="title" placeholder="Title" required>
+<textarea name="body" placeholder="Share something..."></textarea>
+<label>Category <select name="category_id">{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>Media <select name="media_type"><option value="text">Text</option><option value="photo">Photo</option><option value="video">Video</option><option value="gif">GIF</option><option value="poll">Poll</option></select></label>
+<input name="media_url" placeholder="Media / embed URL (YouTube, Vimeo, image...)">
+<input name="poll_options" placeholder="Poll options, one per line">
+<label>Schedule for later (optional) <input name="scheduled_at" type="datetime-local"></label>
+<button class="btn">Post</button></form>
+{% else %}<p><a class="btn" href="/g/{{ grp.slug }}/join">Join this group to post</a></p>{% endif %}
+<p>Sort: <a href="?sort=default">Default</a> · <a href="?sort=new">New</a> · <a href="?sort=top_week">Top this week</a> · <a href="?sort=top_month">Top this month</a>
+{% for c in categories %} · <a href="?category={{ c.id }}">{{ c.name }}</a>{% endfor %}</p>
+{% for p in posts %}<article class="post">{% if p.pinned %}📌 Pinned · {% endif %}
+<h3><a href="/g/{{ grp.slug }}/post/{{ p.id }}">{{ p.title }}</a></h3>
+<p class="meta">by {{ p.author }} · {{ p.cat_name or 'General' }} · ❤️ {{ p.likes }} · 💬 {{ p.comments }} · {{ p.published_at[:10] }}</p>
+<p>{{ p.body[:300] }}</p>
+{% if p.media_type == 'poll' %}📊 Poll — vote on the post page{% endif %}
+{% if p.media_url %}<p>🔗 <a href="{{ p.media_url }}">{{ p.media_url }}</a></p>{% endif %}
+</article>{% else %}<p>No posts yet — be the first.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Broadcast — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Email broadcast</h1><p>Send a post to every member's inbox in one click. No lists or tags — everyone gets it (like Skool).</p>
+<form method="post"><label>Subject <input name="subject" required></label>
+<textarea name="body" placeholder="Your message..." required></textarea><button class="btn">Send broadcast</button></form>{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Calendar — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Calendar — {{ grp.name }}</h1>
+<p class="meta">Times shown in your timezone: {{ tz }}</p>
+{% if role in ('owner','admin','moderator') %}<form method="post" action="/g/{{ grp.slug }}/event/new" class="compose">
+<input name="title" placeholder="Event title" required>
+<input name="starts_at" type="datetime-local" required>
+<input name="ends_at" type="datetime-local">
+<label>Repeat <select name="recurrence"><option value="none">Does not repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label>
+<label>Location <select name="location_type"><option value="skool_call">LearnLoop Call (built-in)</option><option value="zoom">Zoom</option><option value="meet">Google Meet</option><option value="in_person">In person</option></select></label>
+<input name="location_url" placeholder="Meeting link (Zoom / Meet / Jitsi URL)">
+<label><input type="checkbox" name="is_webinar"> Webinar (one-to-many)</label>
+<label><input type="checkbox" name="is_hangout"> Random Hangout (go live now)</label>
+<button class="btn">Add event</button></form>{% endif %}
+{% for e in events %}<div class="card"><h3>{{ e.title }}{% if e.is_webinar %} 🎥 Webinar{% endif %}{% if e.is_hangout %} 🔴 Live now{% endif %}</h3>
+<p class="meta">{{ e.starts_at[:16] }} → {{ e.ends_at[:16] }} · repeats: {{ e.recurrence }} · {{ e.location_type }}</p>
+<p>{{ e.description }}</p>
+<p><a class="btn" href="/g/{{ grp.slug }}/call/{{ e.id }}">Join call</a></p>
+<form method="post" action="/g/{{ grp.slug }}/event/{{ e.id }}/rsvp"><select name="status">
+<option value="going" {% if my_rsvps.get(e.id)=='going' %}selected{% endif %}>Going</option>
+<option value="maybe" {% if my_rsvps.get(e.id)=='maybe' %}selected{% endif %}>Maybe</option>
+<option value="not_going" {% if my_rsvps.get(e.id)=='not_going' %}selected{% endif %}>Not going</option>
+</select><button>RSVP</button></form></div>{% else %}<p>No events yet.</p>{% endfor %}
+{% endblock %}

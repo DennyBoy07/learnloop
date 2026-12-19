@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Discover{% endblock %}
+{% block content %}<h1>Discover groups</h1>
+<p>Groups with a description, members and activity show up here.</p>
+<div class="cards">{% for g in groups %}<div class="card"><div class="cover">{{ g.cover_emoji }}</div>
+<h2><a href="/g/{{ g.slug }}/">{{ g.name }}</a></h2><p>{{ g.description }}</p>
+<p><a class="btn" href="/g/{{ g.slug }}/about">About &amp; join</a></p></div>
+{% else %}<p>No groups meet the Discovery bar yet.</p>{% endfor %}</div>{% endblock %}

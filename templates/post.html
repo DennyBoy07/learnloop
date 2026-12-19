@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}{{ post.title }}{% endblock %}
+{% block content %}<h1>{{ post.title }}</h1>
+<p class="meta">by <a href="/u/{{ post.author }}">{{ post.author }}</a> · {{ post.created_at[:16] }} · ❤️ {{ likes }}</p>
+<p>{{ post.body }}</p>
+{% if post.media_url %}<p>🔗 <a href="{{ post.media_url }}">{{ post.media_url }}</a></p>{% endif %}
+{% if poll %}<form method="post" action="/g/{{ grp.slug }}/post/{{ post.id }}/vote">
+{% for opt in poll %}<label><input type="radio" name="option" value="{{ loop.index0 }}"> {{ opt }} ({{ votes.get(loop.index0, 0) }} votes)</label><br>{% endfor %}
+<button class="btn">Vote</button></form>{% endif %}
+{% if is_member %}<form method="post" action="/g/{{ grp.slug }}/post/{{ post.id }}/like"><button class="btn">{% if liked %}Unlike ❤️{% else %}Like ❤️{% endif %}</button></form>
+{% if role in ('owner','admin','moderator') %}<form method="post" action="/g/{{ grp.slug }}/post/{{ post.id }}/pin"><button class="btn">{% if post.pinned %}Unpin{% else %}Pin to feed{% endif %}</button></form>{% endif %}
+<h3>Comments</h3>
+<form method="post"><textarea name="body" placeholder="Write a comment..." required></textarea><button class="btn">Comment</button></form>
+{% endif %}
+{% for c in comments %}<div class="comment"><b>{{ c.author }}</b> · {{ c.created_at[:16] }}<p>{{ c.body }}</p>
+{% if is_member %}<form method="post" action="/g/{{ grp.slug }}/comment/{{ c.id }}/like"><button>❤️ Like</button></form>
+<form method="post"><input type="hidden" name="parent_id" value="{{ c.id }}"><input name="body" placeholder="Reply..." required><button>Reply</button></form>{% endif %}
+</div>{% else %}<p>No comments yet.</p>{% endfor %}
+<p><a href="/g/{{ grp.slug }}/">← Back to {{ grp.name }}</a></p>{% endblock %}

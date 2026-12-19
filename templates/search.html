@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Search — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Search {{ grp.name }}</h1>
+<form method="get"><input name="q" value="{{ q }}" placeholder="Search posts, lessons, members..."><button>Search</button></form>
+<h2>Posts</h2><ul>{% for p in results.posts %}<li><a href="/g/{{ grp.slug }}/post/{{ p.id }}">{{ p.title }}</a> — {{ p.author }}</li>{% else %}<li>—</li>{% endfor %}</ul>
+<h2>Lessons</h2><ul>{% for l in results.lessons %}<li>{{ l.title }} ({{ l.course }})</li>{% else %}<li>—</li>{% endfor %}</ul>
+<h2>Members</h2><ul>{% for m in results.members %}<li><a href="/u/{{ m.username }}">{{ m.username }}</a></li>{% else %}<li>—</li>{% endfor %}</ul>
+{% endblock %}

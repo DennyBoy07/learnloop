@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ course.title }}{% endblock %}
+{% block content %}<h1>{{ course.title }}</h1><p>{{ course.description }}</p>
+{% if not allowed %}<p class="flash">🔒 {{ reason }}</p>
+{% if course.price_cents > 0 %}<form method="post" action="/g/{{ grp.slug }}/course/{{ course.id }}/buy"><button class="btn">Buy this course — ${{ '%.2f'|format(course.price_cents/100) }} (test mode)</button></form>{% endif %}
+{% else %}
+{% if role in ('owner','admin') %}<form method="post" action="/g/{{ grp.slug }}/settings/lesson" class="compose">
+<h3>Add a lesson</h3><input type="hidden" name="course_id" value="{{ course.id }}">
+<input name="title" placeholder="Lesson title" required>
+<label>Kind <select name="kind"><option value="text">Text</option><option value="video">Video</option><option value="file">File / resource</option></select></label>
+<textarea name="body" placeholder="Lesson text..."></textarea>
+<input name="video_url" placeholder="Video URL (YouTube / Vimeo / Loom / Wistia / upload link)">
+<input name="file_url" placeholder="File / resource URL">
+<textarea name="transcript" placeholder="Transcript (makes the video searchable)"></textarea>
+<textarea name="quiz_json" placeholder='Optional quiz JSON: [{"q":"...","options":["a","b"],"answer":0}]'></textarea>
+<button class="btn">Add lesson</button></form>{% endif %}
+{% for m in modules %}<h3>📁 {{ m.title }}</h3>{% endfor %}
+<ul>{% for l in lessons %}<li>{% if l.id in done_ids %}✅{% else %}⬜{% endif %} <a href="/g/{{ grp.slug }}/lesson/{{ l.id }}">{{ l.title }}</a> ({{ l.kind }})</li>{% else %}<li>No lessons yet.</li>{% endfor %}</ul>
+{% if pinned %}<h3>Pinned to this course</h3><ul>{% for p in pinned %}<li><a href="/g/{{ grp.slug }}/post/{{ p.id }}">{{ p.title }}</a></li>{% endfor %}</ul>{% endif %}
+{% endif %}<p><a href="/g/{{ grp.slug }}/classroom">← Classroom</a></p>{% endblock %}

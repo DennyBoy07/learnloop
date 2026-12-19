@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}<h1>{{ lesson.title }}</h1><p class="meta">{{ course.title }} · {{ lesson.kind }}</p>
+{% if lesson.video_url %}<p>🎬 Video: <a href="{{ lesson.video_url }}">{{ lesson.video_url }}</a></p>{% endif %}
+{% if lesson.file_url %}<p>📎 Resource: <a href="{{ lesson.file_url }}">{{ lesson.file_url }}</a></p>{% endif %}
+<div>{{ lesson.body }}</div>
+{% if lesson.transcript %}<details><summary>Transcript</summary><p>{{ lesson.transcript }}</p></details>{% endif %}
+{% if quiz %}<h3>Quiz: {{ quiz.title }}</h3>
+<form method="post" action="/g/{{ grp.slug }}/lesson/{{ lesson.id }}/quiz">
+{% for q in quiz_questions %}
+<p><b>{{ loop.index }}. {{ q.q }}</b><br>
+{% for opt in q.options %}<label><input type="radio" name="q{{ loop.index0 }}" value="{{ loop.index0 }}"> {{ opt }}</label><br>{% endfor %}</p>
+{% endfor %}<button class="btn">Submit quiz</button></form>
+{% for a in attempts %}<p>Attempt: {{ a.score_percent }}% — {% if a.passed %}passed{% else %}not passed{% endif %} ({{ a.created_at[:10] }})</p>{% endfor %}
+{% endif %}
+{% if completed %}<p>✅ Lesson complete.</p>{% else %}
+<form method="post"><input type="hidden" name="action" value="complete"><button class="btn">Mark as complete</button></form>{% endif %}
+<p><a href="/g/{{ grp.slug }}/course/{{ course.id }}">← {{ course.title }}</a></p>{% endblock %}
