@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Create a group{% endblock %}
+{% block content %}<h1>Create a group</h1>
+<form method="post"><label>Group name <input name="name" required></label>
+<label>URL slug <input name="slug" placeholder="my-group"></label>
+<label>Description <textarea name="description"></textarea></label>
+<label>Pricing model <select name="pricing_model">
+<option value="free">Free</option><option value="subscription">Subscription</option>
+<option value="freemium">Freemium</option><option value="tiers">Tiers</option>
+<option value="one-time">One-time payment</option></select></label>
+<label>Price (cents, 0 = free) <input name="price_cents" type="number" value="0"></label>
+<button class="btn">Create group</button></form>{% endblock %}

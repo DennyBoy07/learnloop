@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Live call — {{ event.title }}{% endblock %}
+{% block content %}<h1>🔴 {{ event.title }}</h1>
+<p class="meta">{{ event.starts_at[:16] }} · {{ going }} going · {{ event.location_type }}{% if event.is_webinar %} · Webinar (one-to-many){% endif %}</p>
+{% if event.location_url %}<p><a class="btn" href="{{ event.location_url }}">Join the live call ↗</a></p>
+<p>Calls run on your provider (Jitsi / Meet / Zoom) via the link above — LearnLoop schedules the call and tracks who joins; the video itself is hosted by your provider (bring-your-own link).</p>
+{% else %}<p><b>No meeting link configured yet.</b> The group admin can add a Jitsi, Google Meet or Zoom link in the event. A free Jitsi room can be created at meet.jit.si — paste its link as the event's meeting link.</p>
+<p>This is a real scheduled call slot, not a fake in-app video call: live video on a real network is a physical test (see README, "not yet tested").</p>{% endif %}
+{% if event.recording_url %}<p>📼 Recording: <a href="{{ event.recording_url }}">{{ event.recording_url }}</a> (available until {{ event.recording_expires[:10] }})</p>{% endif %}
+<p><a href="/g/{{ grp.slug }}/calendar">← Calendar</a></p>{% endblock %}

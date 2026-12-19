@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Chat — {{ grp.name }}{% endblock %}
+{% block content %}<h1>Chat — {{ grp.name }}</h1>
+{% if other %}<h2>Conversation with {{ other.username }}</h2>
+<div class="thread">{% for m in thread %}<p><b>{{ 'You' if m.sender_id == current_user.id else other.username }}</b> · {{ m.created_at[:16] }}<br>{{ m.body }}</p>{% else %}<p>No messages yet.</p>{% endfor %}</div>
+<form method="post"><textarea name="body" placeholder="Write a message..." required></textarea><button class="btn">Send</button></form>
+<p><a href="/g/{{ grp.slug }}/chat">← Inbox</a></p>
+{% else %}<h2>Inbox</h2><ul>{% for p in partners %}<li><a href="/g/{{ grp.slug }}/chat/{{ p.id }}">{{ p.username }}</a></li>{% else %}<li>No conversations yet.</li>{% endfor %}</ul>
+<h2>Start a chat</h2><ul>{% for m in members %}<li><a href="/g/{{ grp.slug }}/chat/{{ m.id }}">{{ m.username }}</a></li>{% endfor %}</ul>{% endif %}
+{% endblock %}
