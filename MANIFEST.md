@@ -1,0 +1,44 @@
+# LearnLoop — File Manifest
+
+Total files: 40
+
+- `.github/workflows/ci.yml`
+- `.gitignore`
+- `BLUEPRINT.md`
+- `COMPARISON.md`
+- `LICENSE`
+- `MANIFEST.md`
+- `README.md`
+- `RESEARCH_ORIGINAL.md`
+- `app.py`
+- `gen_templates.py`
+- `requirements.txt`
+- `seed.py`
+- `static/style.css`
+- `templates/about.html`
+- `templates/base.html`
+- `templates/broadcast.html`
+- `templates/calendar.html`
+- `templates/call.html`
+- `templates/certificate.html`
+- `templates/chat.html`
+- `templates/classroom.html`
+- `templates/course.html`
+- `templates/create_group.html`
+- `templates/discover.html`
+- `templates/group.html`
+- `templates/index.html`
+- `templates/invite.html`
+- `templates/join.html`
+- `templates/leaderboard.html`
+- `templates/lesson.html`
+- `templates/login.html`
+- `templates/members.html`
+- `templates/metrics.html`
+- `templates/notifications.html`
+- `templates/post.html`
+- `templates/profile.html`
+- `templates/register.html`
+- `templates/search.html`
+- `templates/settings.html`
+- `tests/test_learnloop.py`
