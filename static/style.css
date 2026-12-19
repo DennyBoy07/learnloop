@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #1a1a1a;
+  background: #fafafa; line-height: 1.5; }
+header { background: #111; color: #fff; padding: 12px 20px; display: flex;
+  gap: 16px; align-items: center; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; margin-right: 14px; }
+header .logo { font-weight: 800; font-size: 1.2em; color: #e8b923; }
+main { max-width: 860px; margin: 0 auto; padding: 20px; }
+footer { text-align: center; color: #888; font-size: .85em; padding: 30px 10px; }
+h1 { font-size: 1.7em; } h2 { font-size: 1.3em; margin-top: 1.4em; }
+a { color: #0b5fff; }
+.btn { display: inline-block; background: #e8b923; color: #111; border: none;
+  padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;
+  text-decoration: none; }
+button { background: #eee; border: 1px solid #ccc; border-radius: 6px;
+  padding: 6px 12px; cursor: pointer; }
+input, textarea, select { display: block; width: 100%; padding: 8px; margin: 6px 0 12px;
+  border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+input[type=checkbox], input[type=radio] { display: inline; width: auto; }
+label { font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; }
+.card .cover { font-size: 2.5em; }
+.meta { color: #666; font-size: .9em; }
+.flash { background: #fff3cd; border: 1px solid #e8b923; border-radius: 8px; padding: 10px 14px; }
+.tabs { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.tabs a { background: #fff; border: 1px solid #ddd; border-radius: 20px; padding: 6px 14px;
+  text-decoration: none; color: #111; }
+.post { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 12px 0; }
+.comment { background: #fff; border-left: 3px solid #e8b923; padding: 8px 12px; margin: 10px 0; }
+.compose { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 16px 0; }
+.activity { display: flex; gap: 2px; flex-wrap: wrap; }
+.activity .day { width: 12px; height: 12px; background: #eee; border-radius: 2px; }
+.activity .day.on { background: #e8b923; }
+.cert { text-align: center; border: 4px double #e8b923; border-radius: 12px; padding: 40px; background: #fff; }
+.thread p { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; }
+code { background: #eee; padding: 2px 6px; border-radius: 4px; }
+@media (max-width: 600px) { main { padding: 12px; } }
